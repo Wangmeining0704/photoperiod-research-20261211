@@ -1,5 +1,3 @@
-# Shared I/O, statistics and figure style.
-# All conclusions below use screened SITE-YEARS; uncertainty uses independent SITES.
 suppressPackageStartupMessages({
   library(data.table)
   library(ggplot2)
@@ -45,7 +43,6 @@ bootstrap_median <- function(x, n = cfg$bootstrap_n, seed = 20261105L) {
     hi = unname(quantile(draws, .975)))
 }
 
-# Linux/SSH: use an installed Chinese font. No extra R font package required.
 find_chinese_font <- function() {
   candidates <- c("Noto Sans CJK SC", "Source Han Sans SC", "WenQuanYi Micro Hei",
                   "Microsoft YaHei", "SimHei", "AR PL UMing CN")
@@ -128,7 +125,6 @@ save_two_panels <- function(p1, p2, file, width = 12.5, height = 5.6) {
 pct_label <- function(x) paste0(round(x * 100), "%")
 pp_label  <- function(x) paste0(round(x * 100), "个百分点")
 
-# Do not silently alter the original columns. *_use are QC-filtered fields only.
 load_observations <- function() {
   if (!file.exists(cfg$data_file)) stop("找不到数据文件: ", cfg$data_file)
   d <- fread(cfg$data_file, showProgress = TRUE)
