@@ -1,4 +1,3 @@
-# Export matching raster and vector multi-panel manuscript drafts.
 save_manuscript <- function(plots, stem, ncol=2L, width=8.6, height=6.5) {
   save_panels(plots,paste0(stem,".png"),ncol=ncol,width=width,height=height)
   nr <- ceiling(length(plots)/ncol)
