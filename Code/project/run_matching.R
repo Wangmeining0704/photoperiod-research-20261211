@@ -1,0 +1,13 @@
+source("Code/project/observation_config.R")
+source("Code/utils/common.R")
+source("Code/02_site_selection/01_screen_sites.R")
+source("Code/04_matching/01_spring_autumn_matching.R")
+source("Code/04_matching/02_matched_effects.R")
+
+d <- load_observations()
+screening <- screen_sites(d)
+core <- select_core(d, screening)
+if (!nrow(core)) stop("No eligible site-years for matching.")
+result <- match_spring_autumn(core)
+matched_effects(result)
+cat("Matching analysis complete. See Results/04_matching/.\n")
